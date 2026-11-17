@@ -1,0 +1,5 @@
+# Never commit live malware. Samples live in ../cowrie-honeypot-quarantine (AES zip, password: infected)
+*.zip
+malware/
+downloads/
+quarantine/

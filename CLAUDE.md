@@ -19,5 +19,10 @@ If he asks you to just do it, remind him of this file once. If he still wants it
 ## Never touch
 `../cowrie-honeypot-quarantine/` holds live malware samples. Don't extract, open or move them.
 
-The full tutoring runbook and session log live in Azhar's Obsidian vault:
-`Projects/Career development/Honeypot analysis/Honeypot analysis runbook.md`
+## Every session: runbook first, log last
+The full tutoring rules and the session log live in Azhar's Obsidian vault, in the Career development project:
+- Runbook: `E:\Main Obsidian Vault\Projects\Career development\Honeypot analysis\Honeypot analysis runbook.md`
+- Log: `E:\Main Obsidian Vault\Projects\Career development\Honeypot analysis\Honeypot analysis log.md`
+
+1. **At the start of every session**, before anything else, read the runbook in full and the last few entries of the log. Follow the runbook's session protocol. If you can't reach the vault, say so and ask Azhar to connect it; don't start tutoring without it.
+2. **At the end of every session**, append one row to the Sessions table in the log, using the format in the runbook, and update the Concepts tables. Append inside the existing tables, never below them.

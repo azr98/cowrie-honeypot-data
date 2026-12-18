@@ -11,6 +11,8 @@ def discovery_table(folder_path: str | Path) -> dict:
     failed_deserialise_lines = []
     no_eventid_lines = []
     total_count = 0
+    processed_count = 0
+    empty_line_count = 0
     for file_path in folder.iterdir():
         if not file_path.is_file() or ".json" not in file_path.name :
             continue
@@ -27,6 +29,7 @@ def discovery_table(folder_path: str | Path) -> dict:
 
                 # skip empty line
                 if not line.strip():
+                    empty_line_count = +1
                     continue
 
                 total_count += 1                
@@ -45,6 +48,7 @@ def discovery_table(folder_path: str | Path) -> dict:
 
 
                     unique_event_id_keys[key].update(record.keys())
+                    processed_count = +1
 
                 except json.JSONDecodeError as e:
                     print("Skipping malformed JSON and addint it to the count")
@@ -55,14 +59,14 @@ def discovery_table(folder_path: str | Path) -> dict:
                     })
     final_dict = {}
     failed_deserialise_count = len(failed_deserialise_lines)
-    processed_lines = total_count - failed_deserialise_count
-    coverage = f"{round(processed_lines/total_count,2)*100} %" 
+    coverage = f"{round(processed_count/total_count,2)*100} %" 
 
 
     final_dict['unique_keys_table'] = unique_event_id_keys
     final_dict['metadata'] = {}
     final_dict['metadata']['failed_deserialise_count'] = failed_deserialise_count
-    final_dict['metadata']['processed_lines'] = processed_lines
+    final_dict['metadata']['empty_line_count'] = empty_line_count
+    final_dict['metadata']['processed_count'] = processed_count
     final_dict['metadata']['coverage'] = coverage
     return final_dict
 

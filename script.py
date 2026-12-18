@@ -1,23 +1,26 @@
 from pathlib import Path
 import json
 from collections import defaultdict
+from typing import final
 
 
 ## Answers which keys appear for each event type
 def discovery_table(folder_path: str | Path) -> dict:
     folder = Path(folder_path)
     unique_event_id_keys = defaultdict(set)
+    failed_deserialise_lines = []
+    no_eventid_lines = []
+    total_count = 0
     for file_path in folder.iterdir():
         if not file_path.is_file() or ".json" not in file_path.name :
             continue
 
-
+        print(f"Processing {file_path.name}")
         with file_path.open("r", encoding="utf-8") as f:
 
+
+
             file_name = file_path.stem
-            failed_deserialise_lines = []
-            no_eventid_lines = []
-            total_count = 0
 
 
             for line_number, line in enumerate(f, start=1):
@@ -48,11 +51,20 @@ def discovery_table(folder_path: str | Path) -> dict:
                     failed_deserialise_lines.append({
                         "file": file_name,
                         "line_number" : line_number,
-                        "raw_line" : line.strip(),
                         "json_error" : str(e)
                     })
+    final_dict = {}
+    failed_deserialise_count = len(failed_deserialise_lines)
+    processed_lines = total_count - failed_deserialise_count
+    coverage = f"{round(processed_lines/total_count,2)*100} %" 
 
-        return unique_event_id_keys
+
+    final_dict['unique_keys_table'] = unique_event_id_keys
+    final_dict['metadata'] = {}
+    final_dict['metadata']['failed_deserialise_count'] = failed_deserialise_count
+    final_dict['metadata']['processed_lines'] = processed_lines
+    final_dict['metadata']['coverage'] = coverage
+    return final_dict
 
 
 

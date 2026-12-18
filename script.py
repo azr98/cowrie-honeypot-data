@@ -48,7 +48,7 @@ def discovery_table(folder_path: str | Path) -> dict:
 
 
                     unique_event_id_keys[key].update(record.keys())
-                    processed_count = +1
+                    processed_count += 1
 
                 except json.JSONDecodeError as e:
                     print("Skipping malformed JSON and addint it to the count")

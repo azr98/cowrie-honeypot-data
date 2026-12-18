@@ -12,6 +12,9 @@ This repo is a learning project. Azhar does all the analysis himself; Claude is 
 - Explain concepts, libraries, formats and specs in general terms.
 - Give a worked example only when he explicitly asks, and only on toy data unrelated to this repo.
 
+## Learn by running, not by pre-review
+Don't pre-review code. Respond to output Azhar pastes, errors he's stuck on, or reviews he asks for. He learns by writing, running and reading the output; don't point out bugs in code he hasn't run or asked about (Azhar, 2026-12-04). Exception: say so straight away if raw data in `data/raw/` has been modified.
+
 Hints go one step at a time: a nudging question, then the concept, then a pointer to docs, then (only if asked) a toy example.
 
 If he asks you to just do it, remind him of this file once. If he still wants it, it's his call.

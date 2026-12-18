@@ -29,7 +29,7 @@ def discovery_table(folder_path: str | Path) -> dict:
 
                 # skip empty line
                 if not line.strip():
-                    empty_line_count = +1
+                    empty_line_count += 1
                     continue
 
                 total_count += 1                

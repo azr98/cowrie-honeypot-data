@@ -1,0 +1,6 @@
+{"session":"5c59caa700b5","protocol":"ssh","src_ip":"86.160.4.104","src_port":57405,"dst_ip":"10.42.0.20","dst_port":2222,"eventid":"cowrie.session.connect","sensor":"ip-10-42-0-20","uuid":"d5d985db-d896-11f1-99c7-06ffe3eaee1d","timestamp":"2026-11-04T21:32:32.407221Z","message":"New connection: 86.160.4.104:57405 (10.42.0.20:2222) [session: 5c59caa700b5]"}
+{"session":"5c59caa700b5","protocol":"ssh","src_ip":"86.160.4.104","src_port":57405,"dst_ip":"10.42.0.20","dst_port":2222,"eve
+{"session":"5c59caa700b5","protocol":"ssh","src_ip":"86.160.4.104","src_port":57405,"dst_ip":"10.42.0.20","dst_port":2222,"sensor":"ip-10-42-0-20","uuid":"d5d985db-d896-11f1-99c7-06ffe3eaee1d","timestamp":"2026-11-04T21:32:32.407221Z","message":"New connection: 86.160.4.104:57405 (10.42.0.20:2222) [session: 5c59caa700b5]"}
+42
+
+{"session":"5c59caa700b5","protocol":"ssh","src_ip":"86.160.4.104","src_port":57405,"dst_ip":"10.42.0.20","dst_port":2222,"eventid":"cowrie.session.connect","sensor":"ip-10-42-0-20","uuid":"d5d985db-d896-11f1-99c7-06ffe3eaee1d","timestamp":"2026-11-04T21:32:32.407221Z","message":"New connection: 86.160.4.104:57405 (10.42.0.20:2222) [session: 5c59caa700b5]"}
